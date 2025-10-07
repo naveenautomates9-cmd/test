@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "sample-helm-chart.fullname" . }}
+  labels:
+    {{- include "sample-helm-chart.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "sample-helm-chart.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "sample-helm-chart.name" . }}
+    spec:
+      containers:
+        - name: {{ include "sample-helm-chart.name" . }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 80
